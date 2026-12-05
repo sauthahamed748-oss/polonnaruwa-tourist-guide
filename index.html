@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5360">
+<title>Polonnaruwa Tourist Guide</title>
+<style>
+:root{--ink:#17343a;--muted:#5e7478;--teal:#0b5360;--mint:#dff4ed;--gold:#eabf63;--paper:#f7faf8;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#073d4a,#0b6570 65%,#24877d);color:white;padding:48px 20px 38px}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.badge{border:1px solid #ffffff66;border-radius:99px;padding:6px 12px;font-size:12px;letter-spacing:.08em}
+h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.06;margin:30px 0 12px;max-width:800px}
+header p{max-width:680px;color:#e4f4f1;margin:0;font-size:1.05rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer;text-decoration:none}
+button.primary,.btn.primary{background:var(--gold);color:#26383a}button.ghost{background:#ffffff20;color:white;border:1px solid #ffffff55}
+main{padding:28px 0 55px}
+.notice{background:#fff7df;border:1px solid #f1d58d;border-radius:14px;padding:14px 16px;color:#5e4b20;margin-bottom:22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+input{flex:1;min-width:220px;padding:13px 15px;border:1px solid #cfddda;border-radius:12px;font:inherit;background:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:#e7efed;color:#31565a;padding:9px 12px}
+.filters button.active{background:var(--teal);color:white}
+h2{font-size:1.5rem;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{background:white;border:1px solid #e1eae7;border-radius:16px;padding:17px;box-shadow:0 5px 18px #123b3b08}
+.card .emoji{font-size:1.55rem}
+.card h3{margin:7px 0 5px;font-size:1.06rem}
+.card p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;background:var(--mint);color:#23634f;border-radius:99px;padding:4px 8px}
+.tag.check{background:#fff1d4;color:#805b16}
+.map{font-size:13px;color:var(--teal);font-weight:700;text-decoration:none}
+.empty{background:white;border:1px dashed #b9ceca;padding:22px;border-radius:14px;color:var(--muted)}
+footer{background:#e8f1ee;padding:24px 0;color:#496368;font-size:13px}
+footer a{color:var(--teal)}
+.small{font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:600px){header{padding-top:28px}.top{align-items:flex-start}h1{margin-top:25px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><span class="badge">SRI LANKA · NORTH CENTRAL PROVINCE</span><button class="ghost" id="langBtn" type="button">தமிழ்</button></div>
+  <h1 id="title">Discover Polonnaruwa</h1>
+  <p id="subtitle">Explore ancient heritage, wildlife, lakes, sacred places and scenic spots across Polonnaruwa District.</p>
+  <div class="actions"><a class="btn primary" href="#places" id="explore">Explore places ↓</a></div>
+ </div>
+</header>
+<main class="wrap" id="places">
+ <div class="notice" id="notice"><strong>Research edition:</strong> This is a first directory draft, not yet a complete official inventory. Place boundaries and names marked “check” need confirmation before being treated as verified. Entrance fees and opening hours will be added later.</div>
+ <div class="tools">
+  <input id="search" type="search" placeholder="Search places…" aria-label="Search places">
+ </div>
+ <div class="filters" id="filters"></div>
+ <p class="small" id="count" aria-live="polite"></p>
+ <div id="results" class="grid"></div>
+ <h2 id="comingTitle">To be researched and added</h2>
+ <div class="empty" id="coming">Shopping centres and additional local attractions will be added after their exact names and locations are checked. Moragahakanda is excluded as requested.</div>
+</main>
+<footer><div class="wrap">
+ <strong>Polonnaruwa Tourist Guide</strong><br>
+ Sources used for this research draft:
+ <a href="https://www.srilanka.travel/places/polonnaruwa" target="_blank" rel="noopener">Sri Lanka Tourism</a> ·
+ <a href="https://www.polonnaruwa.org/en/activity/surroundings/" target="_blank" rel="noopener">Polonnaruwa historical places directory</a> ·
+ <a href="https://www.uda.gov.lk/attachments/dev-plans-2021-2030/Polonnaruwa%20Development%20Plan%20-%20English.pdf" target="_blank" rel="noopener">UDA Polonnaruwa Development Plan</a> ·
+ <a href="https://ccf.gov.lk/vsl/tickets.html" target="_blank" rel="noopener">Central Cultural Fund tickets</a>.
+ <p class="small">Map buttons open a Google Maps search for the place name. Please verify the pin before travelling. No hotel, restaurant or travel-guide sections are included. Moragahakanda is intentionally excluded.</p>
+</div></footer>
+<script>
+const places = [
+{n:"Polonnaruwa Ancient City",c:"history",e:"🏛️",d:"UNESCO-listed medieval capital and archaeological complex.",s:"official"},
+{n:"Pothgul Vehera",c:"history",e:"🪷",d:"Archaeological monument in the ancient city.",s:"UDA map"},
+{n:"Pothgul Vihara Statue",c:"history",e:"🗿",d:"Statue associated with the Pothgul Vihara complex.",s:"UDA map"},
+{n:"Royal Palace of King Parakramabahu",c:"history",e:"🏰",d:"Remains of the royal palace.",s:"UDA map"},
+{n:"Council Chamber",c:"history",e:"🏛️",d:"Historic audience and council building.",s:"UDA map"},
+{n:"Kumara Pokuna",c:"history",e:"💧",d:"Ancient royal bathing pond.",s:"UDA map"},
+{n:"Shiva Devalaya No. 1",c:"history",e:"🛕",d:"Hindu shrine in the ancient city.",s:"UDA map"},
+{n:"Dalada Maluwa (Sacred Quadrangle)",c:"history",e:"🛕",d:"Sacred group of monuments including several well-known shrines.",s:"official"},
+{n:"Pabalu Vehera",c:"history",e:"🛕",d:"Ancient stupa in Polonnaruwa.",s:"UDA map"},
+{n:"Shiva Devalaya No. 2",c:"history",e:"🛕",d:"Hindu shrine in the ancient city.",s:"UDA map"},
+{n:"Manik Vehera",c:"history",e:"🛕",d:"Ancient Buddhist monument.",s:"UDA map"},
+{n:"Rankoth Vehera",c:"history",e:"🛕",d:"Large brick stupa in the Alahana Pirivena complex.",s:"official"},
+{n:"Hospital Complex",c:"history",e:"⚕️",d:"Archaeological remains of an ancient hospital.",s:"UDA map"},
+{n:"Gopala Pabbatha",c:"history",e:"🪨",d:"Archaeological site identified on the UDA map.",s:"UDA map"},
+{n:"Baddhaseema Prasadaya",c:"history",e:"🏛️",d:"Chapter-house remains in the monastic complex.",s:"UDA map"},
+{n:"Lankatilaka Image House",c:"history",e:"🛕",d:"Monumental image house in Alahana Pirivena.",s:"official"},
+{n:"Kiri Vehera",c:"history",e:"🛕",d:"Ancient stupa in Alahana Pirivena.",s:"official"},
+{n:"Gal Viharaya",c:"history",e:"🗿",d:"Famous rock-cut Buddha images.",s:"official"},
+{n:"Demala Maha Seya",c:"history",e:"🛕",d:"Large unfinished stupa in the ancient city.",s:"UDA map"},
+{n:"Nelum Pokuna (Lotus Pond)",c:"history",e:"🌸",d:"Stone lotus-shaped pond.",s:"UDA map"},
+{n:"Tivanka Image House",c:"history",e:"🛕",d:"Ancient image house known for its architecture and paintings.",s:"UDA map"},
+{n:"Polonnaruwa Archaeological Museum",c:"history",e:"🏺",d:"Museum near the archaeological site; ticket and hours to be added later.",s:"CCF"},
+{n:"Polonnaruwa Vatadage",c:"history",e:"🛕",d:"Circular relic house in the Sacred Quadrangle.",s:"official"},
+{n:"Hatadage",c:"history",e:"🛕",d:"Ancient relic shrine in the Sacred Quadrangle.",s:"official"},
+{n:"Atadage",c:"history",e:"🛕",d:"Ancient relic shrine in the Sacred Quadrangle.",s:"official"},
+{n:"Nissanka Latha Mandapaya",c:"history",e:"🏛️",d:"Distinctive stone-pillared pavilion.",s:"official"},
+{n:"Gal Potha",c:"history",e:"📜",d:"Large stone inscription in the Sacred Quadrangle.",s:"official"},
+{n:"Satmahal Prasada",c:"history",e:"🏯",d:"Distinctive stepped, multi-storey shrine-like structure.",s:"official"},
+{n:"Deepa Uyana",c:"scenic",e:"🌿",d:"Historic garden and waterside area.",s:"UDA plan"},
+{n:"Parakrama Samudraya",c:"water",e:"🌊",d:"Historic reservoir beside Polonnaruwa town.",s:"official"},
+{n:"Minneriya Tank",c:"water",e:"🌊",d:"Large reservoir; exact district-side access points should be checked.",s:"check"},
+{n:"Giritale Tank",c:"water",e:"🌊",d:"Scenic reservoir in the Polonnaruwa area.",s:"check"},
+{n:"Kaudulla Tank",c:"water",e:"🌊",d:"Reservoir associated with Kaudulla wildlife area.",s:"check"},
+{n:"Pimburuwaththa / Pimburaththewa Zigzag Lake",c:"water",e:"〰️",d:"Added from your suggestion; exact official name and map pin still need verification.",s:"check"},
+{n:"Kalinga Yoda Ela",c:"water",e:"💧",d:"Historic irrigation canal; confirm visitor access.",s:"check"},
+{n:"Minneriya National Park",c:"wildlife",e:"🐘",d:"Wildlife protected area; verify district boundary and current access details.",s:"check"},
+{n:"Kaudulla National Park",c:"wildlife",e:"🐘",d:"Wildlife protected area; verify district boundary and current access details.",s:"check"},
+{n:"Wasgamuwa National Park",c:"wildlife",e:"🐘",d:"Protected area spanning a wider region; confirm district boundary before listing as district-only.",s:"check"},
+{n:"Flood Plains National Park",c:"wildlife",e:"🦌",d:"Protected wetland area in the Mahaweli floodplain.",s:"check"},
+{n:"Somawathiya National Park",c:"wildlife",e:"🐘",d:"Protected area around the Somawathiya region.",s:"check"},
+{n:"Angammedilla National Park",c:"wildlife",e:"🌳",d:"Protected forest and wildlife area.",s:"check"},
+{n:"Somawathiya Raja Maha Viharaya",c:"religion",e:"🛕",d:"Historic and religious site in the Somawathiya area.",s:"Polonnaruwa.org"},
+{n:"Dimbulagala Raja Maha Viharaya",c:"religion",e:"🛕",d:"Historic monastery associated with Dimbulagala.",s:"Polonnaruwa.org"},
+{n:"Muthugala Cave Temple",c:"religion",e:"🛕",d:"Cave temple listed in the Polonnaruwa surroundings directory.",s:"Polonnaruwa.org"},
+{n:"Hadapanwila Cave Temple",c:"religion",e:"🛕",d:"Cave temple listed in the Polonnaruwa surroundings directory.",s:"Polonnaruwa.org"},
+{n:"Kosgaha Ulpotha Natabun Viharaya",c:"religion",e:"🛕",d:"Religious site listed in the Polonnaruwa surroundings directory.",s:"Polonnaruwa.org"},
+{n:"Medirigiriya Vatadage",c:"history",e:"🛕",d:"Important circular shrine in the Medirigiriya archaeological complex.",s:"Polonnaruwa.org"},
+{n:"Dimbulagala Pulligoda Frescoes",c:"history",e:"🎨",d:"Rock-shelter paintings in the Dimbulagala area.",s:"Polonnaruwa.org"},
+{n:"Dimbulagala Dewagala Archaeological Ruins",c:"history",e:"🪨",d:"Archaeological remains listed in the Polonnaruwa surroundings directory.",s:"Polonnaruwa.org"},
+{n:"Pilimagala Ruins",c:"history",e:"🪨",d:"Archaeological remains listed in the Polonnaruwa surroundings directory.",s:"Polonnaruwa.org"},
+{n:"Manampitiya Bridge",c:"scenic",e:"🌉",d:"Bridge over the Mahaweli River; viewpoint access and safe public areas to be checked.",s:"check"},
+{n:"Dimbulagala Mountain",c:"scenic",e:"⛰️",d:"Rocky mountain and surrounding landscape; visitor access rules to be checked.",s:"check"}
+];
+const cats=[
+["all","All places","அனைத்து இடங்கள்"],["history","Historical","வரலாற்று இடங்கள்"],
+["wildlife","Wildlife","வனவிலங்கு"],["water","Lakes & water","குளங்கள் மற்றும் நீர்நிலைகள்"],
+["religion","Religious","மதத்தலங்கள்"],["scenic","Scenic","இயற்கைக் காட்சிகள்"]
+];
+let active="all", tamil=false;
+const filters=document.getElementById("filters"), results=document.getElementById("results");
+function renderFilters(){filters.innerHTML="";cats.forEach(([id,en,ta])=>{let b=document.createElement("button");b.textContent=tamil?ta:en;b.className=active===id?"active":"";b.onclick=()=>{active=id;renderFilters();render()};filters.append(b)})}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=places.filter(p=>(active==="all"||p.c===active)&&(p.n.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)));
+ document.getElementById("count").textContent=(tamil?"காண்பிக்கப்படும் இடங்கள்: ":"Showing ")+list.length+(tamil?" இடங்கள்":" places");
+ results.innerHTML="";
+ list.forEach(p=>{let a=document.createElement("article");a.className="card";
+ let check=p.s==="check"||p.s==="Polonnaruwa.org";
+ a.innerHTML=`<div class="emoji">${p.e}</div><h3>${p.n}</h3><p>${p.d}</p><div class="meta"><span class="tag ${check?"check":""}">${check?"Needs verification":"Source: "+p.s}</span><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Polonnaruwa Sri Lanka')}">Open map ↗</a></div>`;
+ results.append(a)});
+ if(!list.length)results.innerHTML='<div class="empty">No matching places found.</div>';
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("langBtn").onclick=()=>{
+ tamil=!tamil;
+ document.getElementById("langBtn").textContent=tamil?"English":"தமிழ்";
+ document.getElementById("title").textContent=tamil?"பொலன்னறுவையைக் கண்டறிவோம்":"Discover Polonnaruwa";
+ document.getElementById("subtitle").textContent=tamil?"பொலன்னறுவை மாவட்டத்தின் வரலாற்று இடங்கள், வனவிலங்கு, நீர்நிலைகள், மதத்தலங்கள் மற்றும் இயற்கைக் காட்சிகளை ஆராயுங்கள்.":"Explore ancient heritage, wildlife, lakes, sacred places and scenic spots across Polonnaruwa District.";
+ document.getElementById("explore").textContent=tamil?"இடங்களைப் பாருங்கள் ↓":"Explore places ↓";
+ document.getElementById("notice").innerHTML=tamil?"<strong>ஆராய்ச்சி வரைவு:</strong> இது ஆரம்பப் பட்டியல்; முழுமையான அதிகாரப்பூர்வப் பட்டியல் அல்ல. “சரிபார்க்க வேண்டும்” எனக் குறிக்கப்பட்ட இடங்களின் பெயர் மற்றும் மாவட்ட எல்லையை உறுதிப்படுத்த வேண்டும். நுழைவுக் கட்டணம் மற்றும் திறந்திருக்கும் நேரம் பின்னர் சேர்க்கப்படும்.":"<strong>Research edition:</strong> This is a first directory draft, not yet a complete official inventory. Place boundaries and names marked “check” need confirmation before being treated as verified. Entrance fees and opening hours will be added later.";
+ document.getElementById("comingTitle").textContent=tamil?"ஆராய்ந்து பின்னர் சேர்க்கப்படும்":"To be researched and added";
+ document.getElementById("coming").textContent=tamil?"Shopping centres மற்றும் கூடுதல் உள்ளூர் இடங்கள் சரியான பெயர், இடம் உறுதி செய்த பிறகு சேர்க்கப்படும். Moragahakanda நீ கேட்டபடி நீக்கப்பட்டுள்ளது.":"Shopping centres and additional local attractions will be added after their exact names and locations are checked. Moragahakanda is excluded as requested.";
+ renderFilters();render();
+};
+renderFilters();render();
+</script>
+</body></html>
